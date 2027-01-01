@@ -1,0 +1,125 @@
+{
+ "jobs": [
+  {
+   "name": "Trail mix, 24 bags",
+   "client": "Fern Hollow Foods",
+   "artwork": "trail.png",
+   "barcode": {
+    "format": "UPCA",
+    "value": "061414100038"
+   },
+   "codes": [
+    {
+     "name": "Lot",
+     "text": "L2719B",
+     "box": [
+      640,
+      590,
+      520,
+      85
+     ]
+    },
+    {
+     "name": "Best by",
+     "text": "BB 14AUG27",
+     "box": [
+      640,
+      675,
+      520,
+      85
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tomato relish, 6 jars",
+   "client": "Tinfield Pantry",
+   "artwork": "relish.png",
+   "barcode": {
+    "format": "Code128",
+    "value": "TFR-40117-06"
+   },
+   "codes": [
+    {
+     "name": "Lot",
+     "text": "LOT 60438",
+     "box": [
+      640,
+      590,
+      520,
+      85
+     ]
+    },
+    {
+     "name": "Best by",
+     "text": "2028-02-09",
+     "box": [
+      640,
+      675,
+      520,
+      85
+     ]
+    }
+   ]
+  }
+ ],
+ "first": "first.jpg",
+ "boxes": [
+  {
+   "file": "01.jpg",
+   "what": "Good box"
+  },
+  {
+   "file": "02.jpg",
+   "what": "Good box, turned"
+  },
+  {
+   "file": "03.jpg",
+   "what": "One wrong character in the lot"
+  },
+  {
+   "file": "04.jpg",
+   "what": "Good box in shadow"
+  },
+  {
+   "file": "05.jpg",
+   "what": "Wrong month"
+  },
+  {
+   "file": "06.jpg",
+   "what": "Good box in poor light"
+  },
+  {
+   "file": "07.jpg",
+   "what": "Right label, wrong barcode"
+  },
+  {
+   "file": "08.jpg",
+   "what": "No label"
+  },
+  {
+   "file": "09.jpg",
+   "what": "Good box, further away"
+  },
+  {
+   "file": "10.jpg",
+   "what": "Light on the label"
+  },
+  {
+   "file": "11.jpg",
+   "what": "Old label, other weight"
+  },
+  {
+   "file": "12.jpg",
+   "what": "Other product"
+  },
+  {
+   "file": "13.jpg",
+   "what": "No lot code"
+  },
+  {
+   "file": "14.jpg",
+   "what": "Good box"
+  }
+ ]
+}

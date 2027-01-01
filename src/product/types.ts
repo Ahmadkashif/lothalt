@@ -1,0 +1,11 @@
+import type { Box, Verdict, Why } from "../engine/check.ts";
+export type Code = { name: string; text: string; box: Box };
+export type Station = { id: string; name: string; created_at: string };
+export type Person = { id: string; name: string; pin: string; may_pass: number; left_at: string | null; created_at: string };
+export type Job = { id: string; workspace_id: string; name: string; client: string; closed_at: string | null; created_at: string };
+export type Version = { id: string; job_id: string; n: number; artwork: string; barcode_format: string; barcode_value: string; codes: string; rule: string; amount: number | null; practice: string | null; made_by: string | null; made_by_name: string; approved_by: string | null; approved_by_name: string | null; approved_at: string | null; back_by_name: string | null; back_why: string | null; created_at: string };
+export type Run = { id: string; job_id: string; version_id: string; station_id: string; station_name: string; packer: string; first_a: string; first_b: string; first_read: string; practice: number; ended_at: string | null; created_at: string };
+export type Read = { barcode: string[]; codes: string[] };
+export type BoxRow = { id: string; run_id: string; job_id: string; version_id: string; n: number; verdict: Verdict; why: string; read: string; tries: number; packer: string; at: string };
+export type Decision = { id: string; box_id: string; what: "aside" | "passed" | "again" | "repeat"; person: string; reason: string; created_at: string };
+export type { Box, Verdict, Why };

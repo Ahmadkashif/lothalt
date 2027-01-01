@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="Our estimate. Income a month from 1,000 trials at five prices: $99 gives $5,940, $149 gives $7,748, $199 gives $8,756, $299 gives $8,073, $499 gives $5,988." font-family="Arial, sans-serif" fill="#17132a">
+<rect width="720" height="330" fill="#fff"/><text x="24" y="34" font-size="17" font-weight="700">Income a month from 1,000 plants that start a trial (our estimate)</text>
+<rect x="60" y="142" width="84" height="136" fill="#cfa46c"/><g text-anchor="middle" font-size="15"><text x="102" y="133">$5,940</text><text x="102" y="299">$99</text><text x="102" y="319">60 stay</text></g>
+<rect x="190" y="101" width="84" height="177" fill="#cfa46c"/><g text-anchor="middle" font-size="15"><text x="232" y="92">$7,748</text><text x="232" y="299">$149</text><text x="232" y="319">52 stay</text></g>
+<rect x="320" y="78" width="84" height="200" fill="#4326a0"/><g text-anchor="middle" font-size="15"><text x="362" y="69" font-weight="700">$8,756</text><text x="362" y="299">$199</text><text x="362" y="319">44 stay</text></g>
+<rect x="450" y="94" width="84" height="184" fill="#cfa46c"/><g text-anchor="middle" font-size="15"><text x="492" y="85">$8,073</text><text x="492" y="299">$299</text><text x="492" y="319">27 stay</text></g>
+<rect x="580" y="141" width="84" height="137" fill="#cfa46c"/><g text-anchor="middle" font-size="15"><text x="622" y="132">$5,988</text><text x="622" y="299">$499</text><text x="622" y="319">12 stay</text></g>
+<path d="M40 278h650" stroke="#17132a" stroke-width="2"/></svg>

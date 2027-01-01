@@ -1,0 +1,2 @@
+/** A box label with its corner held down: the symbol is a stop shape cut out of a label. */
+export function Logo() { return <span className="logo"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M2 3h28v26H2z" /><path fill="var(--logo-in,#fff)" d="M12.300 7h7.400L25 12.300v7.400L19.700 25h-7.400L7 19.700v-7.400z" /><path fill="currentColor" d="M12 11h3.200v7.200H21V21h-9z" /></svg><span>Lothalt</span></span>; }

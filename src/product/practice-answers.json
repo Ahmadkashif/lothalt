@@ -1,0 +1,168 @@
+[
+ {
+  "file": "01",
+  "what": "Good box",
+  "verdict": "pass",
+  "why": []
+ },
+ {
+  "file": "02",
+  "what": "Good box, turned",
+  "verdict": "pass",
+  "why": []
+ },
+ {
+  "file": "03",
+  "what": "One wrong character in the lot",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "code",
+    "kind": "other",
+    "name": "Lot",
+    "want": "L2719B",
+    "got": "L2719E",
+    "at": [
+     640,
+     590,
+     520,
+     85
+    ]
+   }
+  ]
+ },
+ {
+  "file": "04",
+  "what": "Good box in shadow",
+  "verdict": "pass",
+  "why": []
+ },
+ {
+  "file": "05",
+  "what": "Wrong month",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "code",
+    "kind": "other",
+    "name": "Best by",
+    "want": "BB 14AUG27",
+    "got": "BB 14APR27",
+    "at": [
+     640,
+     675,
+     520,
+     85
+    ]
+   }
+  ]
+ },
+ {
+  "file": "06",
+  "what": "Good box in poor light",
+  "verdict": "pass",
+  "why": []
+ },
+ {
+  "file": "07",
+  "what": "Right label, wrong barcode",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "barcode",
+    "kind": "wrong",
+    "want": "061414100038",
+    "got": "0061414100045"
+   }
+  ]
+ },
+ {
+  "file": "08",
+  "what": "No label",
+  "verdict": "look",
+  "why": [
+   {
+    "part": "barcode",
+    "kind": "unread"
+   }
+  ]
+ },
+ {
+  "file": "09",
+  "what": "Good box, further away",
+  "verdict": "pass",
+  "why": []
+ },
+ {
+  "file": "10",
+  "what": "Light on the label",
+  "verdict": "look",
+  "why": [
+   {
+    "part": "label",
+    "kind": "glare",
+    "at": [
+     974,
+     324,
+     30,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "file": "11",
+  "what": "Old label, other weight",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "label",
+    "kind": "differs",
+    "at": [
+     384,
+     304,
+     30,
+     30
+    ]
+   }
+  ]
+ },
+ {
+  "file": "12",
+  "what": "Other product",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "barcode",
+    "kind": "wrong",
+    "want": "061414100038",
+    "got": "TFR-40117-06"
+   }
+  ]
+ },
+ {
+  "file": "13",
+  "what": "No lot code",
+  "verdict": "stop",
+  "why": [
+   {
+    "part": "code",
+    "kind": "missing",
+    "name": "Lot",
+    "want": "L2719B",
+    "at": [
+     640,
+     590,
+     520,
+     85
+    ]
+   }
+  ]
+ },
+ {
+  "file": "14",
+  "what": "Good box",
+  "verdict": "pass",
+  "why": []
+ }
+]

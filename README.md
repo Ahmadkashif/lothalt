@@ -28,15 +28,17 @@ For production: copy `.env.example` to `.env`, fill in what you need, then run `
 Nowhere. The barcode reader and the print reader run in the tablet's browser, from the app's own address. Only the readings are saved. An owner can choose to save pictures of boxes that were stopped or not readable. A browser test watches every request while the camera runs.
 
 ## How often is it right?
-Nobody has tried it on a real packing line. The test used 3,240 pictures made by a program, in 12 jobs the checker had not seen. The checker was frozen first and ran once. One job could not start, because its first box or artwork was refused. Its 270 pictures are left out below.
+Nobody has tried it on a real packing line. The test used 3,240 pictures made by a program, in 12 jobs the checker had not seen. The checker was frozen first, and then scored. After that it was changed once, because it could miss one changed figure in a net weight, and a letter O in place of a zero. It was frozen again and scored a second time on the same pictures. The table has the second score. The first was 0 wrong boxes passed and 88 good boxes held. One job could not start, because its first box or artwork was refused. Its 270 pictures are left out below.
 
 | Check, on the same pictures | Wrong boxes passed | Good boxes held |
 |---|---|---|
-| Lothalt | 0 of 2,200 | 88 of 550 |
+| Lothalt | 0 of 2,200 | 96 of 550 |
 | Barcode alone | 1,374 of 2,200 | 0 of 550 |
 | Barcode, and codes read as text | 267 of 2,200 | 12 of 550 |
 
-Lothalt holds many more good boxes than the simpler checks: 16 in 100. Light that shines back from the label is the weak spot. It held 52 of 55 good boxes. In all other pictures it was 36 of 495. And 0 of 2,200 does not mean it can never happen.
+Lothalt holds many more good boxes than the simpler checks: 17 in 100. Light that shines back from the label is the weak spot. It held 52 of 55 good boxes. In all other pictures it was 44 of 495. And 0 of 2,200 does not mean it can never happen.
+
+A smaller set has only the closest faults: a letter O for a zero, a letter I for a one, and one other figure in a line such as the net weight. 0 of 117 passed, and 19 of 154 good boxes were held. The first version let 13 of the 117 pass. One of the 12 jobs in it is left out, because the new checker refused its first box.
 
 The method page in the app has every fault, every kind of picture, and the pictures beyond the limits.
 

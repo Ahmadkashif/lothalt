@@ -15,7 +15,7 @@ const tools: Tools = {
     const r = await readBarcodes({ width: p.width, height: p.height, data: new Uint8ClampedArray(p.data), colorSpace: "srgb" } as ImageData, { formats: ["UPCA", "UPCE", "EAN13", "EAN8", "Code128", "Code39", "ITF", "QRCode", "DataMatrix"], tryHarder: true, tryRotate: true, tryInvert: false, tryDownscale: true, maxNumberOfSymbols: 8 });
     return r.filter((b) => b.isValid).map((b): Code => { const q = b.position; return { format: b.format, text: b.text, corners: [[q.topLeft.x, q.topLeft.y], [q.topRight.x, q.topRight.y], [q.bottomRight.x, q.bottomRight.y], [q.bottomLeft.x, q.bottomLeft.y]] }; });
   },
-  read: async (t) => { const s = await session(), r = (await s.run({ [s.inputNames[0]]: new ort.Tensor("float32", feed(t), [1, 3, 48, t.w]) }))[s.outputNames[0]]; return decode(r.data as Float32Array, r.dims[1], r.dims[2]); },
+  read: async (t) => { const s = await session(), r = (await s.run({ [s.inputNames[0]]: new ort.Tensor("float32", feed(t), [1, 3, 48, t.w]) }))[s.outputNames[0]]; return decode(r.data as Float32Array, r.dims[1], r.dims[2], undefined, t.free); },
 };
 let job: Setup | null = null, start: First | null = null;
 export type Ask = { do: "bars"; picture: Rgba } | { do: "setup"; job: Job; picture: Rgba } | { do: "first"; picture: Rgba } | { do: "resume"; first: First } | { do: "check"; picture: Rgba };

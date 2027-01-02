@@ -72,6 +72,19 @@ export function line(first: Gray, now: Gray, softer: number): Line {
   for (let x = 2; x + t < A.w - 2; x += 3) { let d = differ(A, B, x, y0, t, hh, 0, 0, k, floor), e = 0; for (let y = y0; y < y0 + hh; y += 2) for (let i = x; i < x + t; i += 2) e += A.d[y * A.w + i] ** 2; if (e * 4 > floor * floor * t * hh * 2) { d = least(A, B, x, y0, t, hh, k, floor, 2); all.push(d); } else if (d > worst) d = least(A, B, x, y0, t, hh, k, floor, 2); if (d > worst) { worst = d; where = x; } }
   return { worst, usual: all.sort((a, b) => a - b)[all.length >> 1] ?? 0, at: where, dx, dy, k, noise, ink: spread(B) / Math.max(1e-6, spread(A)) };
 }
+/** How far single characters are from the same ones on the first box. `xs`: their middles on the first strip. Print is softened a little, because dots of ink never land twice in the same place. */
+export function marks(first: Gray, now: Gray, softer: number, l: Line, xs: number[]): number[] {
+  const wide = Math.max(8, first.h * 0.22), e = first.h * 0.03, A = print(blur(first, Math.hypot(1.2, Math.max(0, softer), e)), wide), B = print(blur(crop(now, l.dx, l.dy, first.w, first.h), Math.hypot(1.2, Math.max(0, -softer), e)), wide), [a, b] = ink(print(first, wide)), t = Math.round((b - a) * 0.72), y0 = Math.max(4, a - 2), y1 = Math.min(A.h - 4, b + 2);
+  return xs.map((x) => {
+    const x0 = Math.max(4, Math.min(A.w - t - 4, Math.round(x - t / 2))); let best = 2;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -4; dx <= 4; dx++) {
+      let ab = 0, aa = 0, bb = 0, sa = 0, sb = 0, n = 0;
+      for (let y = y0; y < y1; y++) for (let q = x0; q < x0 + t; q++) { const X = q + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= B.w || Y >= B.h) continue; const p = A.d[y * A.w + q], r = B.d[Y * B.w + X]; ab += p * r; aa += p * p; bb += r * r; sa += p; sb += r; n++; }
+      best = Math.min(best, 1 - (ab - (sa * sb) / n) / Math.sqrt((aa - (sa * sa) / n) * (bb - (sb * sb) / n) + 1e-9));
+    }
+    return best;
+  });
+}
 /** The rows where a line of print starts and ends. */
 export function ink(p: Gray): [number, number] {
   const r = Array.from({ length: p.h }, (_, y) => { let s = 0; for (let x = 0; x < p.w; x++) s += p.d[y * p.w + x] ** 2; return s; }), top = Math.max(...r) * 0.12; let a = r.findIndex((v) => v > top), b = r.findLastIndex((v) => v > top); if (a < 0) { a = 0; b = p.h - 1; } return [a, b + 1];

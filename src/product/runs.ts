@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { allowed, limits, number, plain, same } from "../engine/check.ts";
+import { agrees, allowed, figured, limits, number, same } from "../engine/check.ts";
 import { db } from "../server/db.ts";
 import { Oops } from "../server/errors.ts";
 import type { Workspace } from "../server/workspace.ts";
@@ -10,24 +10,31 @@ import type { BoxRow, Code, Decision, Job, Run, Station, Version } from "./types
 const id = z.string().min(8).max(64), who = z.object({ person: id, pin: z.string().max(12) }), t = z.string().max(120);
 const WhyIn = z.object({ part: z.enum(["barcode", "label", "colour", "code", "view"]), kind: z.string().max(20), name: t.optional(), want: t.optional(), got: t.optional(), at: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional() });
 /** What the tablet read: the barcodes, and for each code every reading that was made. */
-const ReadIn = z.object({ barcode: z.array(t).max(12), codes: z.array(z.array(t).max(4)).max(4), lines: z.array(z.number()).max(4).default([]), usual: z.array(z.number()).max(4).default([]), soft: z.number().default(0), spot: z.number().default(0), hue: z.number().default(0) });
+const ReadIn = z.object({ barcode: z.array(t).max(12), codes: z.array(z.array(t).max(4)).max(4), lines: z.array(z.number()).max(4).default([]), usual: z.array(z.number()).max(4).default([]),
+  /** How certain each reading was, how far each O, 0, I and 1 is from the first box, and the figures read on the label itself. */
+  sure: z.array(z.array(z.number()).max(4)).max(4).default([]), marks: z.array(z.array(z.number()).max(120)).max(4).default([]), figures: z.array(z.object({ want: z.string().max(400), got: z.array(z.object({ text: z.string().max(400), sure: z.number() })).max(4) })).max(400).default([]), soft: z.number().default(0), spot: z.number().default(0), hue: z.number().default(0) });
 export type ReadIn = z.infer<typeof ReadIn>;
 export const Start = z.object({ version: id, station: id, packer: id, first: ReadIn, a: who, b: who, practice: z.boolean().default(false) });
 export const BoxIn = z.object({ id: z.uuid(), verdict: z.enum(["pass", "stop", "look"]), why: z.array(WhyIn).max(12), read: ReadIn, tries: z.number().int().min(1).max(999), at: z.iso.datetime() });
 export const DecisionIn = z.object({ what: z.enum(["aside", "passed", "again", "repeat"]), person: id.optional(), pin: z.string().max(12).optional(), reason: z.string().trim().max(200).default("") });
 
 const codesOf = (v: Version) => JSON.parse(v.codes) as Code[];
+const read = (r: ReadIn, i: number) => (r.codes[i] ?? []).map((text, k) => ({ text, sure: r.sure[i]?.[k] ?? 0 }));
 /** The server looks again at what the tablet read. A pass that doesn't follow from the readings isn't written down as one. */
 export function follows(v: Version, r: ReadIn): string | null {
   if (!r.barcode.length || r.barcode.some((b) => number(b) !== number(v.barcode_value)) ) return `The barcode ${r.barcode.length ? `reads ${r.barcode.find((b) => number(b) !== number(v.barcode_value))}` : "wasn't read"}, and the job says ${v.barcode_value}.`;
-  for (const [i, c] of codesOf(v).entries()) if (!r.codes[i]?.some((x) => plain(x) === plain(c.text))) return `${c.name} reads ${r.codes[i]?.[0] || "nothing"}, and the job says ${c.text}.`;
+  for (const [i, c] of codesOf(v).entries()) {
+    const fit = read(r, i).filter((x) => agrees(x.text, c.text)); if (!fit.length) return `${c.name} reads ${r.codes[i]?.[0] || "nothing"}, and the job says ${c.text}.`;
+    if (!fit.some((x) => x.sure >= limits.certain)) return `${c.name} can't be read for certain.`;
+  }
+  const line = r.figures.find((f) => !figured(f.want, f.got)); if (line) return `The figures on the label can't be read as ${line.want}, as on the artwork.`;
   return null;
 }
 
 /** The same for a box after the first: its shape was compared as well, so the measurements have to add up too. */
 export function adds(v: Version, r: ReadIn): string | null {
   const list = codesOf(v), bare = follows({ ...v, codes: "[]" }, r); if (bare) return bare;
-  return r.lines.length !== list.length || list.some((c, i) => !same(r.lines[i], r.usual[i] ?? 0, r.codes[i] ?? [], c.text)) || r.spot > allowed(r.soft) || r.hue > limits.hue ? (follows(v, r) ?? "The measurements don't add up to a pass.") : null;
+  return r.lines.length !== list.length || list.some((c, i) => !same(r.lines[i], r.usual[i] ?? 0, read(r, i), c.text, r.marks[i] ?? [])) || r.spot > allowed(r.soft) || r.hue > limits.hue ? (follows(v, r) ?? "The measurements don't add up to a pass.") : null;
 }
 
 export function startRun(ws: Workspace, s: z.infer<typeof Start>): Run {

@@ -35,16 +35,13 @@ export function help(w: Why): string {
   if (w.kind === "moved") return "Put the box back and look again.";
   return "Set the box aside.";
 }
-/** The characters of a code that the reader can't tell apart: the letter O and zero, the letter I and one. */
+/** The characters of a code that look alike to the reader: the letter O and zero, the letter I and one. */
 export const doubtful = (code: string) => [...new Set(code.toUpperCase().match(/[O0I1]/g) ?? [])];
 export function warn(codes: { name: string; text: string }[]): string | null {
   const l = codes.filter((c) => doubtful(c.text).length); if (!l.length) return null;
-  return `The checker can't tell the letter O from a zero, or the letter I from a one. Look at them yourself: ${l.map((c) => `${c.name} ${c.text} has ${doubtful(c.text).map((x) => ({ O: "the letter O", "0": "a zero", I: "the letter I", "1": "a one" })[x]).join(" and ")}`).join("; ")}.`;
+  return `The checker can't tell the letter O from a zero, or the letter I from a one. Look at them yourself on this box: ${l.map((c) => `${c.name} ${c.text} has ${doubtful(c.text).map((x) => ({ O: "the letter O", "0": "a zero", I: "the letter I", "1": "a one" })[x]).join(" and ")}`).join("; ")}. On every box after this one they have to have the same shape as here.`;
 }
-/** Says so when a code was read as the job's except for an O and a zero, or an I and a one. Null when nothing was taken as equal in that way. */
-export function swapped(name: string, want: string, read: string[]): string | null {
-  const bare = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, ""), one = (s: string) => bare(s).replace(/O/g, "0").replace(/I/g, "1"), hit = read.filter((r) => one(r) === one(want)); if (!hit.length || hit.some((r) => bare(r) === bare(want))) return null;
-  return `${name} reads ${hit[0]}, and the job says ${want}. The checker can't tell these characters apart, so look at them yourself.`;
-}
+/** Which figures on the label itself are read, so that two people know what the checker looks at. */
+export const figures = (lines: string[]) => (lines.length ? `These lines on the label have figures, and they are read on every box: ${lines.map((l) => `"${l.replace(/[\s.,;:]+$/, "")}"`).join(", ")}. All other print is compared by its shape.` : "No figures could be read for certain on this artwork. All print on the label is compared by its shape, and one changed figure may not be noticed.");
 export const title: Record<Verdict, string> = { pass: "Pass", stop: "Stop", look: "Can't read it" };
 export const done: Record<string, string> = { aside: "Set aside", passed: "Let through by a person", again: "Looked at again", repeat: "Same box, not counted" };

@@ -21,6 +21,8 @@ test("two people can't confirm a first box that differs from the job", async () 
   expect(await say(await l.owner.post("/api/runs", l.start({ first: read({ barcode: ["061414100045"] }) })))).toEqual([409, expect.stringContaining("061414100045")]);
   expect((await l.owner.post("/api/runs", l.start({ first: read({ barcode: [] }) }))).status).toBe(409);
   expect((await l.owner.post("/api/runs", l.start({ first: read({ codes: [["L2719B"]] }) }))).status).toBe(409);
+  expect(await say(await l.owner.post("/api/runs", l.start({ first: read({ codes: [["L27I9B"], ["BB 14AUG27"]] }) })))).toEqual([409, expect.stringContaining("Lot reads L27I9B, and the job says L2719B")]);
+  expect(await say(await l.owner.post("/api/runs", l.start({ first: read({ figures: [{ want: "96", got: [{ text: "98", sure: 0.99 }] }] }) })))).toEqual([409, expect.stringContaining("figures on the label can't be read as 96")]);
   expect(db().prepare("select user_name, after from audit where workspace_id = ? and action = 'first box.refused' order by id limit 1").get(l.owner.ws)).toEqual(expect.objectContaining({ after: expect.stringContaining("Confirmed by Dana and Ines") }));
 });
 test("the first box needs two different people with their own PINs", async () => {
@@ -29,7 +31,9 @@ test("the first box needs two different people with their own PINs", async () =>
 });
 test("a pass that doesn't follow from the readings is refused", async () => {
   const run = await l.run(), url = `/api/runs/${run}/boxes`;
-  for (const bad of [read({ codes: [["L2719E"], ["BB 14AUG27"]] }), read({ barcode: ["061414100045"] }), read({ barcode: ["061414100038", "061414100045"] }), read({ lines: [0.3, 0.02] }), read({ lines: [] }), read({ spot: 0.6 }), read({ spot: 0.08, soft: 2 }), read({ lines: [0.2, 0.02] }), read({ hue: 1.3 })]) expect((await l.owner.post(url, box({ read: bad }))).status).toBe(409);
+  for (const bad of [read({ codes: [["L2719E"], ["BB 14AUG27"]] }), read({ barcode: ["061414100045"] }), read({ barcode: ["061414100038", "061414100045"] }), read({ lines: [0.3, 0.02] }), read({ lines: [] }), read({ spot: 0.6 }), read({ spot: 0.08, soft: 2 }), read({ lines: [0.2, 0.02] }), read({ hue: 1.3 }),
+    // another net weight, a net weight that is unsure, an unsure code, a letter for a one, a shape that stands off, a shape that was not compared
+    read({ figures: [{ want: "24", got: [{ text: "21", sure: 0.99 }] }] }), read({ figures: [{ want: "24", got: [{ text: "24", sure: 0.5 }] }] }), read({ sure: [[0.4], [0.99]] }), read({ sure: [] }), read({ codes: [["L27I9B"], ["BB 14AUG27"]] }), read({ marks: [[0.09], [0.01]] }), read({ marks: [] })]) expect((await l.owner.post(url, box({ read: bad }))).status).toBe(409);
   expect((await l.owner.post(url, box({ why: [{ part: "label", kind: "differs" }] }))).status).toBe(400);
   await l.owner.ok("POST", url, box());
   // A line of rough dots differs a little everywhere.

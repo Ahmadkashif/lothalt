@@ -37,8 +37,9 @@ On a hand-pack table the label, the lot code and the date are checked by eye, or
 | 12 | The client report carries the same counts as the log. The text inside the PDF is tested |
 | 13 | Members run jobs, owners see all, and workspaces never see each other |
 | 14 | Everything can be exported and deleted. Plan limits hold, and nobody can pay until keys are set |
-| 15 | A code that differs from the job only in O and zero, or I and one, is shown to a person. The job, the first box and the pass screen say so |
+| 15 | The letter O doesn't pass for a zero, or the letter I for a one, where their shapes differ in print: on the first box two people are asked to look at them, and after that each has to have the same shape. A box whose reading isn't certain in every letter and digit that is checked is held |
 | 16 | The whole journey works on a tablet, at 360 px and on a laptop, with no accessibility faults |
+| 17 | Lines with figures on the label, such as the net weight, are read on every box. Another figure is a stop. The first box screen lists the lines that are read |
 
 ## The picture the checker is made for
 One view shows the barcode, the label and all printed codes. The label fills at least half the width of the picture. Tilt up to 20 degrees, turned up to 15 degrees. Printed characters at least 20 points high in a 1600 by 1200 picture. Dark print on a light ground, A to Z, 0 to 9 and - / . : in up to 32 characters. The code may sit up to a third of a character's height from its place. A changed label is found when at least one character of 20 points changed.
